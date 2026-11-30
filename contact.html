@@ -978,17 +978,21 @@
 <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
 
 <script>
-document.addEventListener("DOMContentLoaded", function () {
+(function () {
 
     const form = document.getElementById("quoteForm");
 
-    if (!form) {
-        console.error("Contact form not found!");
+    const submitButton = document.getElementById("submitBtn");
+
+    console.log("ANK Contact Form Script Loaded");
+
+    if (!form || !submitButton) {
+        console.error("Form or Submit Button not found!");
         return;
     }
 
     if (typeof emailjs === "undefined") {
-        alert("Email service is not loading. Please try again later.");
+        console.error("EmailJS library not loaded!");
         return;
     }
 
@@ -996,18 +1000,19 @@ document.addEventListener("DOMContentLoaded", function () {
         publicKey: "2SovASVB7YebUwY__"
     });
 
-    form.addEventListener("submit", async function (e) {
+    console.log("EmailJS Initialized");
 
-        e.preventDefault();
+    form.addEventListener("submit", async function (event) {
 
-        const submitButton = form.querySelector('button[type="submit"]');
+        event.preventDefault();
+
+        console.log("Form submission started");
 
         submitButton.disabled = true;
         submitButton.textContent = "Sending...";
 
         try {
 
-            // 1. Send enquiry to ANK WebStudio
             await emailjs.sendForm(
                 "service_4pmocl8",
                 "template_deehx57",
@@ -1016,28 +1021,29 @@ document.addEventListener("DOMContentLoaded", function () {
 
             console.log("Admin email sent successfully");
 
-            // 2. Send confirmation email to client
             try {
+
                 await emailjs.sendForm(
                     "service_4pmocl8",
                     "template_18whk5e",
                     form
                 );
 
-                console.log("Client confirmation sent");
+                console.log("Auto-reply sent successfully");
 
             } catch (replyError) {
-                console.error("Auto-reply failed:", replyError);
+
+                console.error("Auto-reply error:", replyError);
+
             }
 
-            // 3. Redirect after admin email succeeds
             window.location.href = "thankyou.html";
 
         } catch (error) {
 
             console.error("EmailJS Error:", error);
 
-            alert("Your message could not be sent. Please try again or contact us through WhatsApp.");
+            alert("Message sending failed. Please try again.");
 
             submitButton.disabled = false;
             submitButton.textContent = "Send Message";
@@ -1046,7 +1052,7 @@ document.addEventListener("DOMContentLoaded", function () {
 
     });
 
-});
+})();
 </script>
 
     <script>
