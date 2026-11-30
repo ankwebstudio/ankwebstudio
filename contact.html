@@ -1039,16 +1039,19 @@
 
             window.location.href = "thankyou.html";
 
-        } catch (error) {
+        } } catch (error) {
 
-            console.error("EmailJS Error:", error);
+    console.error("EmailJS Error:", error);
 
-            alert("Message sending failed. Please try again.");
+    alert(
+        "EmailJS Error:\n" +
+        (error.text || error.message || JSON.stringify(error))
+    );
 
-            submitButton.disabled = false;
-            submitButton.textContent = "Send Message";
+    submitButton.disabled = false;
+    submitButton.textContent = "Send Message";
 
-        }
+}
 
     });
 
