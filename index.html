@@ -419,6 +419,154 @@ content="web design Kerala, web designer Palakkad, website development Kerala, S
         .ank-reveal{opacity:1;transform:none}
     }
 
+
+        
+/* =====================================
+   ANK LATEST PROJECT POPUP
+===================================== */
+
+.ank-project-popup {
+    position: fixed;
+    right: 25px;
+    bottom: 115px;
+    z-index: 9998;
+
+    width: 340px;
+    max-width: calc(100vw - 30px);
+
+    padding: 12px;
+    background: #ffffff;
+    border: 1px solid #dcecf5;
+    border-radius: 17px;
+
+    box-shadow: 0 12px 40px rgba(10, 45, 75, 0.20);
+
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(20px);
+
+    transition: opacity .4s ease,
+                transform .4s ease,
+                visibility .4s ease;
+}
+
+.ank-project-popup.show {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+}
+
+.ank-project-popup-image {
+    width: 100%;
+    height: 145px;
+    object-fit: cover;
+    object-position: top;
+    border-radius: 11px;
+    display: block;
+}
+
+.ank-project-popup-content {
+    padding: 12px 4px 3px;
+}
+
+.ank-project-popup-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 9px;
+}
+
+.ank-project-label {
+    display: inline-block;
+    padding: 5px 10px;
+    border-radius: 30px;
+    background: #e6f7ff;
+    color: #007eae;
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 1px;
+}
+
+.ank-project-close {
+    border: none;
+    background: transparent;
+    color: #718096;
+    font-size: 23px;
+    line-height: 1;
+    cursor: pointer;
+}
+
+.ank-project-popup h5 {
+    margin: 0 0 5px;
+    color: #102b50;
+    font-size: 17px;
+    font-weight: 800;
+}
+
+.ank-project-popup p {
+    margin: 0 0 12px;
+    color: #64748b;
+    font-size: 12px;
+    line-height: 1.6;
+}
+
+.ank-project-view {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+
+    width: 100%;
+    padding: 11px 15px;
+
+    border-radius: 9px;
+    background: linear-gradient(110deg, #0099cc, #0879b5);
+
+    color: #ffffff !important;
+    font-size: 13px;
+    font-weight: 800;
+    text-decoration: none !important;
+
+    transition: .3s ease;
+}
+
+.ank-project-view:hover {
+    background: #102b50;
+    color: #ffffff !important;
+    transform: translateY(-2px);
+}
+
+.ank-project-credit {
+    display: block;
+    margin-top: 9px;
+    color: #94a3b8;
+    font-size: 10px;
+    text-align: center;
+}
+
+/* Mobile Responsive */
+@media (max-width: 576px) {
+    .ank-project-popup {
+        right: 12px;
+        bottom: 105px;
+        width: 310px;
+        max-width: calc(100vw - 24px);
+    }
+
+    .ank-project-popup-image {
+        height: 125px;
+    }
+}
+
+/* Reduced Motion */
+@media (prefers-reduced-motion: reduce) {
+    .ank-project-popup,
+    .ank-project-view {
+        transition: none;
+    }
+}
+
+
     </style>
     
 <!-- google analytics 4 script -->
@@ -3354,6 +3502,62 @@ content="web design Kerala, web designer Palakkad, website development Kerala, S
   <i class="fas fa-envelope"></i>
 </a>
 
+    
+<!-- ANK LATEST PROJECT POPUP -->
+
+<div class="ank-project-popup" id="ankProjectPopup">
+
+    <div class="ank-project-popup-top">
+        <span class="ank-project-label">
+            LATEST PROJECT
+        </span>
+
+        <button
+            type="button"
+            class="ank-project-close"
+            id="ankProjectClose"
+            aria-label="Close project notification">
+            &times;
+        </button>
+    </div>
+
+    <a href="https://aimopex.com"
+       target="_blank"
+       rel="noopener noreferrer">
+
+        <img
+            src="img/aim-opex-project.webp"
+            alt="AIM Opex Solutions website designed by ANK WebStudio"
+            class="ank-project-popup-image"
+            loading="lazy">
+
+    </a>
+
+    <div class="ank-project-popup-content">
+
+        <h5>AIM Opex Solutions</h5>
+
+        <p>
+            Corporate Website Design & Development
+        </p>
+
+        <a href="https://aimopex.com"
+           target="_blank"
+           rel="noopener noreferrer"
+           class="ank-project-view">
+
+            View Live Website <i class="fas fa-arrow-right"></i>
+
+        </a>
+
+        <span class="ank-project-credit">
+            Designed & developed by ANK WebStudio
+        </span>
+
+    </div>
+
+</div>
+
 
 </div>
     <!-- Footer Start -->
@@ -4296,6 +4500,42 @@ document.addEventListener("DOMContentLoaded", function () {
 
 });
 </script>
+
+    <script>
+        
+/* ANK LATEST PROJECT POPUP */
+
+document.addEventListener("DOMContentLoaded", function () {
+
+    const popup = document.getElementById("ankProjectPopup");
+    const closeBtn = document.getElementById("ankProjectClose");
+
+    if (!popup || !closeBtn) return;
+
+    // Show only once per browser tab session
+    if (sessionStorage.getItem("ankProjectPopupShown")) {
+        return;
+    }
+
+    // Show after 4.5 seconds
+    setTimeout(function () {
+
+        popup.classList.add("show");
+
+        sessionStorage.setItem("ankProjectPopupShown", "true");
+
+    }, 4500);
+
+    // Close popup
+    closeBtn.addEventListener("click", function () {
+
+        popup.classList.remove("show");
+
+    });
+
+});
+
+    </script>
 
 </body>
 
